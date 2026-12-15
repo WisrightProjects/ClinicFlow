@@ -454,8 +454,9 @@ export default function DoctorSchedulesPage() {
   }, [activeTab, selectedSchedule]);
 
   return (
-    <div className="container mx-auto py-4">
+    <>
       <NavHeader />
+      <div className="container mx-auto py-4">
       <div className="flex flex-col gap-4 my-6">
         <div className="flex items-center gap-4">
           <h1 className="text-2xl sm:text-3xl font-bold">Doctor Schedules</h1>
@@ -731,7 +732,8 @@ export default function DoctorSchedulesPage() {
             </CardContent>
           </Card>
         </TabsContent>
-      </Tabs>
-    </div>
+        </Tabs>
+      </div>
+    </>
   );
 } 

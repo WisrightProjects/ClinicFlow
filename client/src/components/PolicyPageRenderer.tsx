@@ -5,6 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { apiRequest } from '@/lib/queryClient';
 import { useToast } from '@/hooks/use-toast';
+import { MerchantName } from "@/components/merchant-name";
 
 interface PolicyPageRendererProps {
   policyKey: string;
@@ -58,7 +59,10 @@ const PolicyPageRenderer: React.FC<PolicyPageRendererProps> = ({ policyKey, icon
             </Button>
             <div className="flex items-center gap-3">
               {icon}
-              <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
+              <div>
+                <MerchantName size="sm" />
+                <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
+              </div>
             </div>
           </div>
         </div>

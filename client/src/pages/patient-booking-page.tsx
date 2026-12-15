@@ -17,11 +17,12 @@ import { readableError } from "@/lib/error-message";
 import { useToast } from "@/hooks/use-toast";
 import { NavigationButtons } from "@/components/navigation-buttons";
 import { invalidateWalletQueries } from "@/utils/wallet-utils";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { PaymentOptions } from "@/components/booking/payment-options";
+import { MerchantName } from "@/components/merchant-name";
 import { DummyPaymentScreen, type DummyPaymentStatus } from "@/components/booking/dummy-payment-screen";
 import type { BookingFee, PaymentMethod } from "@shared/pricing";
 
@@ -551,6 +552,11 @@ export default function PatientBookingPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Confirm &amp; Pay</DialogTitle>
+            <DialogDescription>
+              Choose how you would like to pay for this booking.
+            </DialogDescription>
+            {/* Outside DialogDescription: that renders a <p>, which cannot contain another. */}
+            <MerchantName size="sm" label="Payable to" />
           </DialogHeader>
           <div className="space-y-4 py-2 max-h-[65vh] overflow-y-auto">
             {/* Appointment summary */}

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { NavHeader } from "@/components/nav-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, MapPin, Calendar, Shield, Smartphone, ArrowRight, Bell, Wallet } from "lucide-react";
+import { LEGAL_ENTITY_NAME } from "@/lib/brand";
 
 export default function LandingPage() {
   return (
@@ -266,7 +267,7 @@ export default function LandingPage() {
           </div>
         </div>
         <div className="container mx-auto px-4 pb-8 mt-2 text-xs text-muted-foreground flex items-center justify-between">
-          <span>© 2026 WisRight Technologies Pvt Ltd</span>
+          <span>© 2026 {LEGAL_ENTITY_NAME}</span>
           <span className="hidden md:inline">All rights reserved.</span>
         </div>
       </section>

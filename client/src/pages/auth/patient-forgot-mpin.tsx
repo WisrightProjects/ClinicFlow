@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { MerchantName } from "@/components/merchant-name";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
@@ -244,6 +245,7 @@ export default function PatientForgotMpin() {
               {currentStep >= 2 && <Lock className="w-8 h-8 text-white" />}
             </div>
           </div>
+          <MerchantName size="lg" className="text-center" />
           <CardTitle className="text-2xl text-center">{stepTitles[currentStep].title}</CardTitle>
           <CardDescription className="text-center">{stepTitles[currentStep].description}</CardDescription>
         </CardHeader>

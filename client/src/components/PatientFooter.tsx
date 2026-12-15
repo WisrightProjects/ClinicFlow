@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'wouter';
 import { Phone, Mail, Shield, FileText, HelpCircle, Info, RefreshCw, Building2 } from 'lucide-react';
+import { LEGAL_ENTITY_NAME } from "@/lib/brand";
+import { MerchantName } from "@/components/merchant-name";
 
 const PatientFooter: React.FC = () => {
   return (
@@ -11,9 +13,13 @@ const PatientFooter: React.FC = () => {
           
           {/* Company Info */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <Building2 className="h-6 w-6 text-blue-400" />
-              <h3 className="text-xl font-bold">Clinik</h3>
+            <div className="flex items-start space-x-2">
+              <Building2 className="h-6 w-6 text-blue-400 shrink-0" />
+              <div>
+                {/* text-white overrides the component's default foreground on this dark footer. */}
+                <MerchantName size="md" className="text-white" />
+                <p className="text-sm text-gray-400 leading-tight">Clinik</p>
+              </div>
             </div>
             <p className="text-gray-300 text-sm">
               Your trusted healthcare companion. Book appointments, manage your health records, and connect with the best doctors in your area.
@@ -146,7 +152,7 @@ const PatientFooter: React.FC = () => {
         <div className="container mx-auto px-4">
           <div className="flex justify-center items-center">
             <div className="text-sm text-gray-400">
-              © 2026 WisRight Technologies Pvt Ltd. All rights reserved.
+              © 2026 {LEGAL_ENTITY_NAME}. All rights reserved.
             </div>
           </div>
         </div>

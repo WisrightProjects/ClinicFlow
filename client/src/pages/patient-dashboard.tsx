@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ClinicCard } from "@/components/clinic-card";
+import { NavHeader } from "@/components/nav-header";
 import { Input } from "@/components/ui/input";
 import { Search, MapPin, Calendar, User, Stethoscope, ChevronDown, ChevronRight, Clock, Phone, Building2, Navigation, Loader2, Settings } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
@@ -665,6 +666,10 @@ export default function PatientDashboard() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      {/* Linked from the footer of every patient page, so it is inside the patient
+          journey and carries the merchant band rather than naming the company only
+          in small print at the bottom. */}
+      <NavHeader />
       {/* Main Content */}
       <div className="flex-1">
         <div className="container mx-auto py-8 px-4">

@@ -7,6 +7,19 @@
     @apply border-border;
   }
 
+  /*
+   * The nav header is sticky, so anything scrolled to the top of the viewport —
+   * an invalid field react-hook-form focuses, or native constraint validation —
+   * would otherwise land underneath it. Keep this in step with the header height:
+   * a 4rem action row plus the merchant-name band is roughly 6.5rem on one line. The
+   * band holds one line down to about 340px and wraps below that, so this allows for
+   * two -- a field focused after a failed submit must clear the header at the phone
+   * widths the acquiring bank reviews, not just at comfortable ones.
+   */
+  html {
+    scroll-padding-top: 8rem;
+  }
+
   body {
     @apply font-sans antialiased bg-background text-foreground;
   }

@@ -10,6 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { ArrowLeft, Phone, Lock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+import { MerchantName } from "@/components/merchant-name";
 
 const patientLoginSchema = z.object({
   mobileNumber: z.string()
@@ -107,7 +108,8 @@ export default function PatientLogin() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
       <div className="flex flex-col items-center w-full max-w-md">
-      <img src="/logo.svg" alt="Clinik" className="h-14 w-auto mb-6" />
+      <img src="/logo.svg" alt="Clinik" className="h-14 w-auto mb-1" />
+      <MerchantName size="lg" className="mb-6 text-center" />
       <Card className="w-full">
         <CardHeader>
           <Link href="/">
