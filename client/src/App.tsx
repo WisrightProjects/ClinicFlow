@@ -46,8 +46,19 @@ import MapPage from "@/pages/map-page";
 import LandingPage from "@/pages/landing-page";
 import UserProfile from "@/pages/user-profile";
 import PaymentReceiptPage from "@/pages/payment-receipt";
+import { NavHeader } from "@/components/nav-header";
 
 // Wrap DoctorManagementPage with ProtectedRoute
+// PatientDashboard is also rendered inside HomePage, which supplies its own NavHeader,
+// so the header cannot live in the component without doubling up on /home. This route
+// renders it bare and is linked from the footer of every patient page, so it needs one.
+const PatientDashboardRoute = () => (
+  <>
+    <NavHeader />
+    <PatientDashboard />
+  </>
+);
+
 const ProtectedDoctorManagement = () => (
   <ProtectedRoute allowedRoles={["hospital_admin", "attender"]}>
     <DoctorManagementPage />
@@ -132,7 +143,7 @@ function Router() {
       <Route path="/doctor-management" component={ProtectedDoctorManagement} />
       <Route path="/schedules" component={ProtectedDoctorSchedules} />
       {/* <Route path="/clinic-admin-dashboard" component={ProtectedClinicAdminDashboard} /> */}
-      <Route path="/patient/dashboard" component={PatientDashboard} />
+      <Route path="/patient/dashboard" component={PatientDashboardRoute} />
       <Route path="/patient/clinics/:id" component={PatientClinicDetails} />
       <Route path="/patient/favorites" component={PatientFavorites} />
       <Route path="/map" component={MapPage} />
