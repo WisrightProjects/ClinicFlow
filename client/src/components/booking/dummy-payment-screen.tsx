@@ -5,6 +5,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Loader2, CheckCircle2, XCircle, ShieldCheck } from "lucide-react";
+import { MerchantName } from "@/components/merchant-name";
 
 export type DummyPaymentStatus = "processing" | "success" | "failed";
 
@@ -49,6 +50,8 @@ export function DummyPaymentScreen({
         </DialogHeader>
 
         <div className="py-6 flex flex-col items-center text-center space-y-4">
+          {/* Above the amount, so the payer reads who is being paid before how much. */}
+          <MerchantName size="md" label="Merchant" />
           <p className="text-3xl font-bold">₹{amount.toFixed(2)}</p>
 
           {status === "processing" && (

@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
+import { MerchantName } from "@/components/merchant-name";
 
 interface PaymentReceipt {
   orderId: string;
@@ -139,6 +140,7 @@ export default function PaymentReceiptPage() {
             {view.icon}
             <h1 className="text-xl font-semibold">{view.title}</h1>
             <p className="text-sm text-muted-foreground">{view.body}</p>
+            <MerchantName size="sm" label="Merchant" />
           </div>
 
           <Separator />
@@ -213,6 +215,7 @@ function Message({ title, body }: { title: string; body: string }) {
           <Receipt className="h-10 w-10 text-muted-foreground mx-auto" />
           <h1 className="text-lg font-semibold">{title}</h1>
           <p className="text-sm text-muted-foreground">{body}</p>
+          <MerchantName size="sm" label="Merchant" />
           <Button asChild variant="outline" className="w-full">
             <Link href="/appointments">Go to My Appointments</Link>
           </Button>

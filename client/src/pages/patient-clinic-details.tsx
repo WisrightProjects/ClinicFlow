@@ -26,6 +26,7 @@ import { invalidateWalletQueries } from "@/utils/wallet-utils";
 import { NavigationButtons } from "@/components/navigation-buttons";
 import { NavHeader } from "@/components/nav-header";
 import { PaymentOptions } from "@/components/booking/payment-options";
+import { MerchantName } from "@/components/merchant-name";
 import { DummyPaymentScreen, type DummyPaymentStatus } from "@/components/booking/dummy-payment-screen";
 import type { BookingFee, PaymentMethod } from "@shared/pricing";
 import axios from "axios";
@@ -1068,6 +1069,8 @@ export default function PatientClinicDetails() {
             <DialogDescription>
               Choose how you would like to pay for this booking.
             </DialogDescription>
+            {/* Outside DialogDescription: that renders a <p>, which cannot contain another. */}
+            <MerchantName size="sm" label="Payable to" />
           </DialogHeader>
 
           <div className="space-y-4 py-2 max-h-[65vh] overflow-y-auto">

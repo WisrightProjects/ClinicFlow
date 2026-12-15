@@ -8,6 +8,7 @@ import { useGeolocation } from '@/hooks/use-geolocation';
 import { LocationDiagnostics } from '@/components/location-diagnostics';
 import { LeafletMap } from '@/components/ui/leaflet-map';
 import { useNearbyClinics } from '@/hooks/use-nearby-clinics';
+import { NavHeader } from '@/components/nav-header';
 
 export default function MapPage() {
   const [showDiagnostics, setShowDiagnostics] = useState(false);
@@ -366,7 +367,11 @@ export default function MapPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <>
+      {/* Reached from the landing page's "Find Near Me", so it is part of the patient
+          journey and carries the merchant band like every other page in it. */}
+      <NavHeader />
+      <div className="container mx-auto px-4 py-8">
       <div className="mb-8 text-center">
         <h1 className="text-3xl font-bold tracking-tight">Healthcare Near You</h1>
         <p className="text-muted-foreground mt-2">
@@ -382,6 +387,7 @@ export default function MapPage() {
           <LocationDiagnostics />
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

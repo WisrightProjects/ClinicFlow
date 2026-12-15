@@ -12,6 +12,7 @@ import { LogOut, User, Calendar, UserPlus, Clock, Star } from "lucide-react";
 import { NotificationPopover } from "./notifications/notification-popover";
 import { CompactNavigationButtons } from "./navigation-buttons";
 import { CompactWallet } from "./wallet/compact-wallet";
+import { MerchantName } from "./merchant-name";
 import React from "react";
 
 export function NavHeader() {
@@ -37,12 +38,15 @@ export function NavHeader() {
   const canReceiveNotifications = user?.role === "patient" || user?.role === "doctor";
 
   return (
-    <header className="border-b">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link href={user?.role === "attender" ? "/" : isClinicAdmin ? "/clinic-admin-dashboard" : "/"}>
-          <a>
-            <img src="/logo.svg" alt="Clinik" className="h-9 w-auto" />
-          </a>
+    <header className="border-b bg-background sticky top-0 z-50">
+      <div className="container mx-auto px-4 min-h-16 py-2 flex items-center justify-between gap-3">
+        <Link
+          href={user?.role === "attender" ? "/" : isClinicAdmin ? "/clinic-admin-dashboard" : "/"}
+          className="shrink-0"
+        >
+          {/* Deliberately smaller than the company name in the band below. "Clinik" is
+              the product; the bank rejected a layout where it was the bold mark on top. */}
+          <img src="/logo.svg" alt="Clinik" className="h-7 w-auto" />
         </Link>
 
         <div className="flex items-center gap-4">
@@ -185,6 +189,24 @@ export function NavHeader() {
               </Button>
             </div>
           )}
+        </div>
+      </div>
+
+      {/*
+       * The registered name gets its own full-width row rather than a line under the
+       * logo. It is 37 characters, and beside the logged-out Register/Login buttons it
+       * would wrap or overflow at phone width -- which is the width the acquiring bank
+       * reviews. A dedicated row holds one line down to about 340px, wraps rather than
+       * clipping below that, and is legible on every page this
+       * header appears on, staff screens included -- the company behind the app is the
+       * same one on every screen, and a role gate here is a special case that could
+       * silently drop the name from a patient screen later. It carries the primary
+       * colour so it cannot lose the prominence argument (see `@/lib/brand`). Changing
+       * its height means changing scroll-padding-top in index.css to match.
+       */}
+      <div className="bg-primary text-primary-foreground">
+        <div className="container mx-auto px-4 py-2">
+          <MerchantName size="xl" className="text-primary-foreground" />
         </div>
       </div>
     </header>

@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { MerchantName } from "@/components/merchant-name";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Phone, Lock, ArrowLeft } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -46,8 +47,12 @@ export default function AuthPage() {
     <div className="min-h-screen grid lg:grid-cols-2">
       <div className="flex items-center justify-center p-8">
         <Card className="w-full max-w-md">
-          <CardHeader>
-            <CardTitle>Welcome to Clinik</CardTitle>
+          <CardHeader className="space-y-1">
+            {/* The registered name leads; "Clinik" is the product and sits under it. */}
+            <MerchantName size="lg" />
+            <CardTitle className="text-base font-medium text-muted-foreground">
+              Welcome to Clinik
+            </CardTitle>
           </CardHeader>
           <CardContent>
             {mode === "patient" ? (

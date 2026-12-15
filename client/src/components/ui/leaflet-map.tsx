@@ -177,7 +177,10 @@ export function LeafletMap({
         borderRadius: '8px',
         border: '1px solid #e5e7eb'
       }} 
-      className="leaflet-map-container"
+      // isolate: Leaflet puts its own panes at z-index 400 and its controls at 800-1000.
+      // Without a stacking context here those compete in the root context and paint over
+      // the sticky z-50 nav header. Isolating keeps them inside this box.
+      className="leaflet-map-container isolate"
     />
   );
 }
